@@ -7,7 +7,7 @@ metadata:
   author: "花叔"
   homepage: "https://github.com/alchaincyf"
   repository: "https://github.com/alchaincyf/x-mentor-skill"
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # X运营导师
@@ -164,6 +164,8 @@ metadata:
 - [心智模型](references/mental-models-heuristics.md)：需要更多思考角度时读。
 - `references/research/01-writing-methods.md`至`06-cases-antipatterns.md`：历史调研（已标 DEPRECATED），查来源用，不作现行平台事实。
 - `scripts/xcheck.py`：可选本地草稿检查（`--lang zh|zh-hans|zh-hant|en|zh-en`）。
+- `scripts/validate_skill.py`：校验 `SKILL.md` frontmatter 是否符合 Agent Skills 规范。
+- `evals/test-prompts.json`：固定行为测试提示（期望见 `evals/test-results.md`，默认不是实跑模型记录）。
 - `examples/account-diagnosis-demo.md`：现行口径诊断示例（非旧硬规则）。
 
 ## 关于作者

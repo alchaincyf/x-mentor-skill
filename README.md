@@ -21,13 +21,18 @@
 六位创作者的方法论 + Tibo的实战复盘 + X平台一手资料，  
 提炼核心心智模型、决策启发式、完整的选题-写作-增长操作手册。
 
-[使用示例](#使用示例) · [语言模式](#语言模式-zh-hans--zh-hant--en--zh-en) · [安装](#安装) · [xcheck](#可选本地检查-xcheck) · [本次更新](#本次更新) · [蒸馏了什么](#蒸馏了什么) · [调研来源](#调研来源)
+[使用示例](#使用示例) · [语言模式](#语言模式-zh-hans--zh-hant--en--zh-en) · [安装](#安装) · [xcheck](#可选本地检查-xcheck) · [校验与测试](#校验与测试) · [本次更新](#本次更新) · [蒸馏了什么](#蒸馏了什么) · [调研来源](#调研来源)
 
 > 🌐 **官方图文指南 & 安装速查**：[中文指南 →](https://www.huasheng.ai/skills/x-mentor-skill/?utm_source=github&utm_medium=readme&utm_campaign=x-mentor-skill) ｜ [English Guide →](https://www.huasheng.ai/en/skills/x-mentor-skill/?utm_source=github&utm_medium=readme&utm_campaign=x-mentor-skill)
 
 ---
 
 ## 本次更新
+
+### 2026-12-06（1.1.2）
+
+- 增加 12 条固定测试提示（`evals/test-prompts.json`）和期望行为说明（`evals/test-results.md`，并非实跑模型成绩）。
+- 增加 `scripts/validate_skill.py`（Agent Skills frontmatter 校验）与 xcheck 用例（`python scripts/test_xcheck.py`）。
 
 ### 2026-12-06（1.1.1）
 
@@ -158,6 +163,18 @@ echo "Ship the demo, then write the post." | python scripts/xcheck.py --lang en
 
 ---
 
+## 校验与测试
+
+```bash
+python scripts/validate_skill.py     # SKILL.md frontmatter（Agent Skills 规范）
+python scripts/test_xcheck.py        # 加权与 lint 用例（含简繁等权）
+```
+
+行为提示词（给 agent 用的固定场景，不是自动打分）在 [`evals/test-prompts.json`](evals/test-prompts.json)，期望见 [`evals/test-results.md`](evals/test-results.md)。
+
+
+---
+
 ## 蒸馏了什么
 
 ### 与人物Skill的区别
@@ -243,11 +260,17 @@ x-mentor-skill/
 ├── SKILL.md
 ├── LICENSE
 ├── scripts/
-│   └── xcheck.py                 # 可选：zh/en/zh-en 本地草稿检查
+│   ├── xcheck.py                 # 可选：多语言本地草稿检查
+│   ├── validate_skill.py         # SKILL.md frontmatter 校验
+│   └── test_xcheck.py            # 跑 evals/xcheck 用例
+├── evals/
+│   ├── test-prompts.json         # 固定行为提示与期望
+│   ├── test-results.md           # 如何对照；默认无实跑成绩
+│   └── xcheck/cases.json         # 加权与 lint 夹具
 ├── assets/
 │   ├── hero.gif                  # README 展示用，非运行依赖
 │   └── templates/                # strategy / profile / voice 脱敏模板
-├── references/                   # 操作层 + research/（历史）
+├── references/                   # 操作层 + research/（历史，已标 DEPRECATED）
 ├── examples/
 │   ├── account-diagnosis-demo.md # 现行口径诊断示例
 │   └── templates/                # 模板索引

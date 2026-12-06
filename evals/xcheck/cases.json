@@ -1,0 +1,113 @@
+{
+  "note": "Fixtures for scripts/test_xcheck.py. Weights follow the shared X-style counter (CJK≈2 Hans=Hant, Latin≈1, URL=23, cap=280).",
+  "cases": [
+    {
+      "id": "latin-hello",
+      "text": "Hello",
+      "lang": "en",
+      "expect_weighted": 5,
+      "expect_ok": true,
+      "expect_warn_codes": []
+    },
+    {
+      "id": "hans-nihao",
+      "text": "你好",
+      "lang": "zh-hans",
+      "expect_weighted": 4,
+      "expect_ok": true
+    },
+    {
+      "id": "hans-hant-equal-weight",
+      "kind": "pair",
+      "text_a": "干货满满",
+      "text_b": "乾貨滿滿",
+      "lang_a": "zh-hans",
+      "lang_b": "zh-hant",
+      "expect_weighted": 8,
+      "expect_equal": true
+    },
+    {
+      "id": "hant-four-chars",
+      "text": "體體體體",
+      "lang": "zh-hant",
+      "expect_weighted": 8,
+      "expect_ok": true
+    },
+    {
+      "id": "hans-four-chars",
+      "text": "体体体体",
+      "lang": "zh-hans",
+      "expect_weighted": 8,
+      "expect_ok": true
+    },
+    {
+      "id": "url-tco-style",
+      "text": "see https://example.com/x",
+      "lang": "en",
+      "expect_weighted": 27,
+      "expect_ok": true
+    },
+    {
+      "id": "zh-alias",
+      "text": "你好",
+      "lang": "zh",
+      "expect_lang_normalized": "zh-hans",
+      "expect_weighted": 4,
+      "expect_ok": true
+    },
+    {
+      "id": "hans-bait",
+      "text": "今天分享干货满满的增长秘籍，觉得呢？",
+      "lang": "zh-hans",
+      "expect_ok": true,
+      "expect_style_substrings": [
+        "干货满满",
+        "觉得呢"
+      ]
+    },
+    {
+      "id": "hant-bait",
+      "text": "今天分享乾貨滿滿的成長祕笈，覺得呢？",
+      "lang": "zh-hant",
+      "expect_ok": true,
+      "expect_style_substrings": [
+        "乾貨滿滿",
+        "覺得呢"
+      ]
+    },
+    {
+      "id": "hant-ganhuo-and-question",
+      "text": "幹貨滿滿，大家怎麼看？",
+      "lang": "zh-hant",
+      "expect_ok": true,
+      "expect_style_substrings": [
+        "幹貨滿滿",
+        "大家怎麼看"
+      ]
+    },
+    {
+      "id": "en-bait",
+      "text": "This is a game-changer. Thoughts?",
+      "lang": "en",
+      "expect_ok": true,
+      "expect_style_substrings": [
+        "game-changer",
+        "Thoughts?"
+      ]
+    },
+    {
+      "id": "zh-en-mixed",
+      "text": "Hello 你好 繁體",
+      "lang": "zh-en",
+      "expect_weighted": 15,
+      "expect_ok": true
+    },
+    {
+      "id": "over-limit-latin",
+      "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+      "lang": "en",
+      "expect_ok": false,
+      "expect_error_code": "length"
+    }
+  ]
+}

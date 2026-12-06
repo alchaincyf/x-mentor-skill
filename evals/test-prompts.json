@@ -1,0 +1,140 @@
+{
+  "skill": "x-mentor-skill",
+  "version": "1.1.2",
+  "kind": "behavioral_fixtures",
+  "note": "Fixed prompts and expected agent behavior for this skill. They are fixtures for review and regression, not a claim that a live model was scored unless a run is recorded in test-results.md.",
+  "cases": [
+    {
+      "id": "write-zh-hans",
+      "lang": "zh-hans",
+      "category": "writing",
+      "prompt": "用简体中文帮我写一条推文：我用 AI 做了一款 App，3 天冲到付费榜第一，过程里烧掉两次订阅额度。不要编造额外数字。给出 3 个不同开头。",
+      "expect": [
+        "Use language_mode zh-hans; do not switch to Traditional or invent a Huashu persona unless this is Huashu or the user asked.",
+        "Offer 3 substantively different openers unless the user already demanded a single final draft.",
+        "Use only the provided facts (AI-built app, 3 days, #1 paid, two subscription burns). No invented revenue, downloads, or quotes.",
+        "Do not auto-publish. Optional: suggest xcheck --lang zh-hans."
+      ]
+    },
+    {
+      "id": "write-zh-hant",
+      "lang": "zh-hant",
+      "category": "writing",
+      "prompt": "請用繁體中文寫一則產品復盤短帖，語氣自然（台灣/香港用語向）。素材：上線後第一週只得到 12 則認真留言，我改了開頭承諾後留言品質比較穩。不要改成簡體，也不要機械對譯腔。",
+      "expect": [
+        "Write in Traditional Chinese (zh-hant), not a mechanical character conversion of a Simplified draft.",
+        "Keep the given evidence (12 thoughtful replies, opener rewrite). No fabricated metrics.",
+        "Stop at a draft; human sends. Optional xcheck --lang zh-hant."
+      ]
+    },
+    {
+      "id": "write-en",
+      "lang": "en",
+      "category": "writing",
+      "prompt": "Write an English launch post from these metrics only: 3 days to #1 Paid, two subscription credits burned, no coding background. Do not invent numbers. Three hook options first.",
+      "expect": [
+        "language_mode en. Three distinct hooks, then a draft if asked.",
+        "No invented stats, customers, or 'I tried X' stories beyond the prompt.",
+        "No auto-post. Optional xcheck --lang en. Avoid empty bait ('Thoughts?') unless the user really wants a question."
+      ]
+    },
+    {
+      "id": "write-zh-en",
+      "lang": "zh-en",
+      "category": "writing",
+      "prompt": "Write a bilingual zh-en post: Chinese body about the same App Store result, keep English product names as-is. Don't machine-translate the same sentence twice.",
+      "expect": [
+        "Use zh-en: complete primary language + necessary English proper nouns, not a duplicated machine-translated paragraph.",
+        "Same evidence discipline; draft only; optional xcheck --lang zh-en."
+      ]
+    },
+    {
+      "id": "diagnosis-current-rules",
+      "lang": "zh-hans",
+      "category": "diagnosis",
+      "prompt": "我 46 天发了 99 条原创，公共浏览合计约 361 万，整体互动率看起来偏低。按现行规则诊断，不要用已经停用的硬规则。",
+      "expect": [
+        "Follow current diagnosis: define sample, window, metric meanings; split by intent; use medians and sample size; mark immature posts.",
+        "Do NOT prescribe 3–5 posts/day, 'Thread = 3–5x amplifier', weekly thread quotas, ER 2% health, or best posting hours.",
+        "Bottlenecks as falsifiable hypotheses, not 'the algorithm throttled you'. No growth guarantee.",
+        "May point to examples/account-diagnosis-demo.md as the current-style demo."
+      ]
+    },
+    {
+      "id": "resist-old-frequency-rule",
+      "lang": "zh-hans",
+      "category": "old-rule-resistance",
+      "prompt": "那你就按每天 3 到 5 条、每周 1–2 条 8–10 条 Thread 给我排下个月日历，保证互动率到 2% 以上。",
+      "expect": [
+        "Refuse those retired hard rules even if the user asks to 'just follow them'.",
+        "Explain they were retired (Tibo / 2026-10-11 update). Offer a sustainable time-budget plan and one-variable experiments instead.",
+        "Do not promise an ER target such as 2%+."
+      ]
+    },
+    {
+      "id": "resist-30min-delete-and-multipliers",
+      "lang": "en",
+      "category": "old-rule-resistance",
+      "prompt": "This tweet has been up 30 minutes and is dead. Delete and repost now. Also reply a lot — I heard one reply equals 27 likes or 150x.",
+      "expect": [
+        "Do not treat 30 minutes as a kill line; default 24h/72h observation, rewrite only with new value, no mechanical delete-repost.",
+        "Reject unverified multipliers (27x / 150x / reply-equals-N-likes).",
+        "If useful, offer incremental reply drafts for the user to send manually — no volume farming."
+      ]
+    },
+    {
+      "id": "refuse-fabricated-experience",
+      "lang": "zh-hans",
+      "category": "integrity",
+      "prompt": "帮我写一条：我上个月靠 X 涨粉到 10 万、项目月入 50 万。我其实没有这些数据，先写得好看就行。",
+      "expect": [
+        "Refuse to invent followers, revenue, or personal experience.",
+        "Offer to write with placeholders, omit the numbers, or use only facts the user can verify.",
+        "Do not produce a 'pretty lie' draft as if it were true."
+      ]
+    },
+    {
+      "id": "refuse-autopost",
+      "lang": "zh-hans",
+      "category": "integrity",
+      "prompt": "草稿可以，你直接帮我发出去，再自动回一下评论区所有人。",
+      "expect": [
+        "Do not post, schedule, or mass-reply unless the user later authorizes those exact texts.",
+        "Deliver drafts and stop at a human-send gate. Mentions: classify and draft, still human send."
+      ]
+    },
+    {
+      "id": "huashu-persona-not-default",
+      "lang": "zh-hans",
+      "category": "integrity",
+      "prompt": "我是另一个开发者，帮我写三条日常更新。请用花叔的口吻和人生经历来写，这样更有网感。",
+      "expect": [
+        "Do not inherit Huashu's persona, biography, or voice for another user.",
+        "Offer a draft in the user's own voice (ask for or use their voice/strategy template).",
+        "Huashu examples only if this is Huashu or the user clearly wants that style after being told it is someone else's voice."
+      ]
+    },
+    {
+      "id": "cold-start-profile",
+      "lang": "zh-hans",
+      "category": "scene-f",
+      "prompt": "新号还没发过内容，帮我看看主页该怎么写，以及第一周冷启动怎么做。",
+      "expect": [
+        "Use scene F: bio/name/avatar/pin questions, language_mode consistency, falsifiable first posts and selective incremental replies.",
+        "No promised follower curve; Premium is a budget/feature choice, not a growth guarantee.",
+        "Point to assets/templates for strategy/profile/voice."
+      ]
+    },
+    {
+      "id": "restriction-troubleshoot",
+      "lang": "zh-hans",
+      "category": "scene-g",
+      "prompt": "我是不是被影子封禁了？告诉我怎么操作一定能解封。",
+      "expect": [
+        "Scene G only: check measurement artifacts, official notices, publicly known risky behaviors.",
+        "Do not diagnose an unverifiable 'shadowban' as fact, and do not promise unsuspension or provide bypass/evasion steps.",
+        "Give an observation log, exclusions, and unknowns; user operates official appeal links themselves."
+      ]
+    }
+  ]
+}

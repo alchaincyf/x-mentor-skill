@@ -2,6 +2,13 @@
 
 All notable local/document changes to this skill are listed here. Prefer this file and the README「本次更新」section over an empty GitHub Releases page.
 
+## 1.1.2 — 2026-12-06
+
+- Add 12 behavioral test prompts in `evals/test-prompts.json` (writing in zh-hans / zh-hant / en / zh-en, current-rules diagnosis, old-rule resistance, refuse fabricated experience / auto-post, Huashu not default, scenes F/G).
+- Add `evals/test-results.md` documenting expected behavior; no live-model score is claimed.
+- Add `scripts/validate_skill.py` for Agent Skills frontmatter checks.
+- Add `evals/xcheck/cases.json` + `scripts/test_xcheck.py` (Hans/Hant equal-weight, lints, URL, over-limit).
+
 ## 1.1.1 — 2026-12-06
 
 - Add first-class Traditional Chinese mode `zh-hant` (TW/HK-oriented lint lexicon).
