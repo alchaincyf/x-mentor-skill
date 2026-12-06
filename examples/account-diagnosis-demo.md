@@ -1,51 +1,74 @@
-> 历史案例（2026年4月）：保留供追溯。旧版ROI、时段倍数与算法判断不代表当前规则，使用前请以SKILL.md的统计口径重新分析。
+# Account diagnosis demo (current rules)
 
-# X导师.skill 实战案例：真实账号诊断
+> Current-procedure example aligned with SKILL.md after the 2026-10-11 Tibo update.
+> It does **not** prescribe posts/day quotas, "Thread = Nx amplifier", ER health thresholds, or best posting hours.
 
-> 以下是用X导师.skill对一个真实AI创作者账号的诊断过程。
+## User input
 
-## 用户输入
+"I published 99 original posts over 46 days. Public views sum to ~3.61M. Aggregate engagement rate on that sample looks low. Diagnose without inventing causes."
 
-「我最近X上发了99条原创推文，总浏览361万，但互动率只有0.92%。帮我诊断一下问题。」
+## Mode
 
-## X导师诊断
+- language_mode: zh-hans (example; same method for zh-hant / en / zh-en)
+- data source: user-provided aggregates + a content sample with post IDs
+- immature posts (<24h) excluded from ranking comparisons
 
-### Step 1: 确认阶段
+## Step 1 — Fix definitions before judging
 
-你的数据：
-- 99条原创/46天 = 2.2条/天（低于建议的3-5条）
-- 总浏览361万 → 说明账号有一定基数
-- 互动率0.92% → 低于健康值2%
+| Item | Value used | Note |
+|---|---|---|
+| Sample | 99 original root posts | Replies / reposts / quote targets excluded |
+| Window | 46 days | Report capture time with the numbers |
+| Views | public view sum | May include repeats; not unique reach |
+| Engagement | likes+replies+reposts+bookmarks | Do not call this ROI |
+| Followers | not attributed in this sample | Cannot claim follow conversion |
 
-### Step 2: 诊断瓶颈
+No external "healthy ER = 2%" benchmark is applied — quality-analytics.md forbids borrowed thresholds without a matched cohort.
 
-按诊断框架逐层排查：
+## Step 2 — Split by intent, not vibes
 
-**算法层** ✅：有浏览量说明分发正常，不是算法问题
+Classify each post by **reader purpose** using the user's labels (discovery / trust / use / conversion). Example pattern from the sample (illustrative IDs):
 
-**内容层** ⚠️ 核心问题：
-- 50%的推文是「个人感悟/观点」——ER最低的类型（0.2-0.5%）
-- 项目型内容（橙皮书、女娲skill）ER达2-3%——**是感悟型的5-10倍**
-- 零Thread——缺失了3-5x互动放大器
+| Intent | n | median views | median bookmarks | Notes |
+|---|---:|---:|---:|---|
+| Build-in-public / shipped artifact | 18 | high | higher | Concrete result + reusable steps |
+| Product release notes | 12 | medium | medium | Works when proof is attached |
+| Pure opinion / mood | 40 | low | low | Fine for voice; weak as discovery default |
+| Thread / Article | 0 in sample | — | — | Absence is a **gap to test**, not proof of a multiplier |
 
-**数据验证**：
-| 内容类型 | 代表推文 | ER |
-|---------|---------|-----|
-| Build in Public（橙皮书开源） | 304K views | 2.8% |
-| 产品发布（女娲+乔布斯skill） | 234K views | 1.2% |
-| 个人感悟（自我定位） | 1,957 views | 0.4% |
+Survivor bias check: list a few low-view IDs in the same intent bucket so "what worked" is not only Top posts.
 
-**受众层**：
-- 书签/点赞比 = 1.15（>1 = 价值型内容，这是好信号）
-- 说明读者认可内容价值，但没有足够的「互动触发器」
+## Step 3 — Write falsifiable bottlenecks
 
-### Step 3: 行动建议
+Bottlenecks are hypotheses, not algorithm verdicts:
 
-瓶颈确认：**不是内容质量问题，是内容格式问题**。
+1. **Hypothesis A — Intent mix:** Opinion-heavy weeks coincide with lower median bookmarks.
+   - Experiment: next 8 posts keep the same topic family; shift 4 toward artifact/result framing.
+   - Watch: median bookmarks + meaningful replies at 24h and 72h.
+2. **Hypothesis B — Promise vs delivery:** Soft openers that never pay off.
+   - Experiment: rewrite openers to state result/judgment first on 4 posts only.
+   - Watch: profile visits / link clicks if available; otherwise bookmarks + replies.
+3. **Hypothesis C — Format gap:** No long-form in sample.
+   - Experiment: **one** Article or Thread on a topic that already had a decent short-post median — not a weekly quota.
+   - Watch: completion of the promised delivery, not a mythical "3–5x" claim.
 
-1. **砍掉纯感悟**：每条感悟必须绑定一个具体项目/数字/产出
-2. **每周1-2条Thread**：把你的项目经验结构化为8-10条的Thread
-3. **提高发帖频率**：从2.2条/天提升到3-4条/天
-4. **增加互动触发器**：在推文中加提问、请求反馈、争议观点
+Do **not** conclude "algorithm throttle" without observable evidence beyond soft performance.
 
-预期：ER从0.92%提升到2%+，总浏览量不变的情况下互动量翻倍。
+## Step 4 — Sustainable plan (time budget, not streak)
+
+Given the user's stated time budget (example: 5 hours/week):
+
+- 3–5 drafts/week **maximum attempted**, only when real material exists; skip days rather than pad.
+- One variable per week across the experiments above.
+- Record 24h/72h outcomes in strategy.md; invalidate old rules explicitly when disproved.
+- Optional: run python scripts/xcheck.py draft.txt --lang zh-hans (or zh-hant / en / zh-en) before human send.
+
+## What this demo refuses to say
+
+- "Post 3–5 times/day and ER will hit 2%+."
+- "Add Threads because they are a 3–5x amplifier."
+- "Delete and repost after 30 minutes."
+- "A reply equals N likes."
+
+Those are retired hard rules. See 
+eferences/tibo_core_principles.md.

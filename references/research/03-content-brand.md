@@ -1,5 +1,11 @@
 # Twitter/X 内容品牌建设系统调研
 
+> **DEPRECATED / HISTORICAL — do not cite as current platform facts.**
+> Survey compiled around 2026-04 for source tracing only. Numbers such as reply-to-like multipliers, fixed character optima, mandatory link-in-reply, language-ratio quotas, and "best posting hour" claims are **not** current operating rules.
+> Current rules live in SKILL.md, 
+eferences/tibo_core_principles.md, and the Oct-2026-updated operation references. If this file conflicts with those, **ignore this file**.
+
+
 > 聚焦 Dan Koe 和 Alex Hormozi 的个人品牌框架与内容策略
 > 调研日期：2026-04-06
 

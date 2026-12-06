@@ -1,5 +1,11 @@
 # X/Twitter 增长引擎调研：Sahil Bloom & Justin Welsh
 
+> **DEPRECATED / HISTORICAL — do not cite as current platform facts.**
+> Survey compiled around 2026-04 for source tracing only. Numbers such as reply-to-like multipliers, fixed character optima, mandatory link-in-reply, language-ratio quotas, and "best posting hour" claims are **not** current operating rules.
+> Current rules live in SKILL.md, 
+eferences/tibo_core_principles.md, and the Oct-2026-updated operation references. If this file conflicts with those, **ignore this file**.
+
+
 > 调研时间：2026-04-06
 > 聚焦：系统化增长策略、内容飞轮、变现路径、可量化数据
 > 信息源：英文原始来源优先，已排除知乎/百度/微信公众号

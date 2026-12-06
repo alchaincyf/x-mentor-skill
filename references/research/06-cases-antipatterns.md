@@ -1,5 +1,11 @@
 # X/Twitter运营：成功案例拆解与失败模式
 
+> **DEPRECATED / HISTORICAL — do not cite as current platform facts.**
+> Survey compiled around 2026-04 for source tracing only. Numbers such as reply-to-like multipliers, fixed character optima, mandatory link-in-reply, language-ratio quotas, and "best posting hour" claims are **not** current operating rules.
+> Current rules live in SKILL.md, 
+eferences/tibo_core_principles.md, and the Oct-2026-updated operation references. If this file conflicts with those, **ignore this file**.
+
+
 > 调研时间：2026-04-06
 > 信息源：英文科技媒体、社交媒体研究平台、创作者一手分享
 > 信息源黑名单：知乎、微信公众号、百度

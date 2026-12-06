@@ -1,5 +1,12 @@
+# .last-update-check is written by the skill's version check
 .last-update-check
 user-data/
 .env
 .env.*
 .DS_Store
+**/.DS_Store
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.pyc
+.pytest_cache/
