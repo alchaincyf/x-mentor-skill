@@ -1,6 +1,6 @@
 # Templates
 
-Desensitized starters for any account. Modes: **zh**, **en**, **zh-en**.
+Desensitized starters for any account. Modes: **zh-hans** (`zh`), **zh-hant**, **en**, **zh-en**.
 
 | File | Role |
 |---|---|

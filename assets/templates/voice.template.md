@@ -4,7 +4,7 @@
 > For language_mode zh / en / zh-en, keep examples in the languages you actually publish.
 
 ## language_mode
-zh | en | zh-en
+zh | zh-hans | zh-hant | en | zh-en
 
 ## Who is speaking
 - one_line_identity:
@@ -36,4 +36,4 @@ zh | en | zh-en
 
 ## CTA style
 - preferred:
-- banned_bait: Thoughts? / 觉得呢？ / Follow for more / 求转发 (unless genuinely earned)
+- banned_bait: Thoughts? / 觉得呢？ / 覺得呢？ / Follow for more / 求转发 / 求轉發 (unless genuinely earned)

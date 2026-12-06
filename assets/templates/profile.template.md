@@ -5,7 +5,7 @@
 ## Snapshot meta
 - captured_at: YYYY-MM-DD
 - timezone:
-- language_mode: zh | en | zh-en
+- language_mode: zh | zh-hans | zh-hant | en | zh-en
 - source: public_profile | analytics_export | authorized_browser
 - sample_note:   # e.g. "last 90 public posts; replies excluded"
 

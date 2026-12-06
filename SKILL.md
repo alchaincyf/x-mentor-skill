@@ -1,31 +1,32 @@
 ---
 name: x-mentor-skill
-description: "X/Twitter ops in zh, en, or zh-en: ideation, posts/threads/Articles, account diagnosis, growth, replies/mentions, cold start. Use when the user mentions X运营, Twitter, tweet, thread, 涨粉, growth on X, write a post, or account audit. Prefer the user's own data; never invent experience or auto-publish."
+description: "X/Twitter ops in zh-hans, zh-hant, en, or zh-en: ideation, posts/threads/Articles, account diagnosis, growth, replies/mentions, cold start. Use when the user mentions X运营, Twitter, tweet, thread, 涨粉, 繁體, growth on X, write a post, or account audit. Prefer the user's own data; never invent experience or auto-publish."
 license: MIT
 compatibility: "Optional: git clone (for version check), authorized browser or Analytics export (for live account pulls), local Python 3 for scripts/xcheck.py. Without them, drafting, review, and strategy still work from user-provided material."
 metadata:
   author: "花叔"
   homepage: "https://github.com/alchaincyf"
   repository: "https://github.com/alchaincyf/x-mentor-skill"
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # X运营导师
 
-帮助用户选题、写作、诊断与复盘。支持三种一等公民语言模式：`zh`（中文）、`en`（英文）、`zh-en`（中英双语）。默认可按中文起点处理，但英文与双语不是附属功能。花叔范例仅用于本人账号或用户明确要求这种风格时。可以协作起草；不编造经历，不保证增长，不未经授权发布。
+帮助用户选题、写作、诊断与复盘。支持一等公民语言模式：`zh`/`zh-hans`（简体）、`zh-hant`（繁体）、`en`（英文）、`zh-en`（英文+简繁中文 lint）。默认可为简体起点，但繁体、英文与双语都不是附属功能。花叔范例仅用于本人账号或用户明确要求这种风格时。可以协作起草；不编造经历，不保证增长，不未经授权发布。
 
-## 语言模式（zh / en / zh-en）
+## 语言模式（zh-hans / zh-hant / en / zh-en）
 
 | Mode | When | What changes | What stays shared |
 |------|------|--------------|-------------------|
-| `zh` | 中文账号或中文草稿 | 中文表达检查、中文诱饵词、中文示例 | X 加权字数、Tibo 数据优先、证据等级、禁止自动发帖 |
-| `en` | English-first accounts | English AI-tells / bait checks, English templates | same shared counter and policy |
-| `zh-en` | 双语发布或中英混排 | 两套风格词表都启用；提醒补全较弱的一侧 | same shared counter and policy |
+| `zh` / `zh-hans` | 简体中文账号或草稿（`zh` = `zh-hans` 兼容别名） | 简体表达/诱饵检查与示例 | **同一套** X 加权字数、Tibo 数据优先、证据等级、禁止自动发帖 |
+| `zh-hant` | 繁体中文（台湾/香港用语向） | 繁体词表（如乾貨/幹貨滿滿、覺得呢），非简体机械转换 | 同上 |
+| `en` | English-first | English AI-tells / bait | 同上 |
+| `zh-en` | 中英双语或混排 | 英文 + 简体 + 繁体词表同时启用 | 同上 |
 
 - 在 `user-data/{handle}/strategy.md` 写入 `language_mode`；单次任务用户指定则覆盖。
-- 长度检查一律用同一套 X 风格加权计数（拉丁等权重 1，多数 CJK/emoji/符号权重 2，URL 计 23，标准帖加权上限 280）。**不是**「中文专用计数」或「英文专用计数」。
-- 可选本地校验：`python scripts/xcheck.py draft.txt --lang zh|en|zh-en`。通过 ≠ 会涨粉；生成草稿 ≠ 授权发布。
-- 模板：`assets/templates/strategy.template.md`、`profile.template.md`、`voice.template.md`。
+- 长度检查一律用同一套 X / twitter-text 风格加权（拉丁等≈1，**简繁 CJK 多数≈2**，emoji/多数符号≈2，URL=23，标准帖上限 280）。纯中文大约可写 **~140 字**，这是官方模型容量，不是「简体被算低了」。不要为了「看起来更长」而把中文改成权重 1。
+- 可选本地校验：`python scripts/xcheck.py draft.txt --lang zh|zh-hans|zh-hant|en|zh-en`。通过 ≠ 会涨粉；生成草稿 ≠ 授权发布。
+- 模板：`assets/templates/strategy.template.md`、`profile.template.md`、`voice.template.md`（含 `zh-hant`）。
 
 ## 核心准则：Tibo的数据优先原则
 
@@ -53,7 +54,7 @@ metadata:
 
 ## 场景A：写推文、长文或Thread
 
-1. 确定语言模式、给谁看、帮他解决什么、哪些事实可用。默认随 `strategy.language_mode`；未设置时可从用户语言推断，并允许用户改成 `zh` / `en` / `zh-en`。其它用户不继承花叔的人设、经历或策略。
+1. 确定语言模式、给谁看、帮他解决什么、哪些事实可用。默认随 `strategy.language_mode`；未设置时可从用户语言推断，并允许用户改成 `zh`/`zh-hans` / `zh-hant` / `en` / `zh-en`。其它用户不继承花叔的人设、经历或策略。
 2. 给3个有实质区别的开头，优先结果/判断/场景，等用户选；用户明确要求直接写时直接完成。
 3. 正文承接承诺：证据→过程或解释→可带走的东西。长度与段落服从内容，不强制1/3/1、8—12条或TL;DR。普通短帖遵守当前编辑器加权上限（可用 xcheck）；长帖/Article另行处理。
 4. 外链按目标安排：资源交付可直接给；触达优先时可测试回复区。X原生Article、引用卡片与外部链接分别识别，禁止统称纯链接帖。
@@ -162,7 +163,7 @@ metadata:
 - [质量与分析](references/quality-analytics.md)：审校和统计口径。
 - [心智模型](references/mental-models-heuristics.md)：需要更多思考角度时读。
 - `references/research/01-writing-methods.md`至`06-cases-antipatterns.md`：历史调研（已标 DEPRECATED），查来源用，不作现行平台事实。
-- `scripts/xcheck.py`：可选本地草稿检查（`--lang zh|en|zh-en`）。
+- `scripts/xcheck.py`：可选本地草稿检查（`--lang zh|zh-hans|zh-hant|en|zh-en`）。
 - `examples/account-diagnosis-demo.md`：现行口径诊断示例（非旧硬规则）。
 
 ## 关于作者

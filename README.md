@@ -7,7 +7,7 @@
 *动画由 huashu-design skill 制作（展示用；安装 skill 不依赖此 gif）*
 
 > 用自己账号的数据校正写法，让真实经历与可复用价值成为内容的核心。  
-> 三种语言模式一等公民：**zh / en / zh-en**（共享同一套 X 加权字数规则）。
+> 语言模式一等公民：**zh-hans（简体，`zh` 别名）/ zh-hant（繁体）/ en / zh-en**（共享同一套 X 加权字数；简繁 CJK 同为权重约 2）。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
@@ -21,7 +21,7 @@
 六位创作者的方法论 + Tibo的实战复盘 + X平台一手资料，  
 提炼核心心智模型、决策启发式、完整的选题-写作-增长操作手册。
 
-[使用示例](#使用示例) · [语言模式](#语言模式-zh--en--zh-en) · [安装](#安装) · [xcheck](#可选本地检查-xcheck) · [本次更新](#本次更新) · [蒸馏了什么](#蒸馏了什么) · [调研来源](#调研来源)
+[使用示例](#使用示例) · [语言模式](#语言模式-zh-hans--zh-hant--en--zh-en) · [安装](#安装) · [xcheck](#可选本地检查-xcheck) · [本次更新](#本次更新) · [蒸馏了什么](#蒸馏了什么) · [调研来源](#调研来源)
 
 > 🌐 **官方图文指南 & 安装速查**：[中文指南 →](https://www.huasheng.ai/skills/x-mentor-skill/?utm_source=github&utm_medium=readme&utm_campaign=x-mentor-skill) ｜ [English Guide →](https://www.huasheng.ai/en/skills/x-mentor-skill/?utm_source=github&utm_medium=readme&utm_campaign=x-mentor-skill)
 
@@ -29,11 +29,17 @@
 
 ## 本次更新
 
+### 2026-12-06（1.1.1）
+
+- 新增多模式 **`zh-hant`（繁体）**；`zh` 作为 `zh-hans` 兼容别名保留。
+- 加权审计：简繁 CJK 均为权重 2（同长句子加权相同）。纯中文约 ~140 字上限是官方模型容量，**不是**简体被算低；未放宽计数器。
+- `xcheck` / README / SKILL / 模板同步繁体词表与说明。
+
 ### 2026-12-06（1.1.0）
 
 - Frontmatter `name` 与目录统一为 **`x-mentor-skill`**（符合 [Agent Skills](https://agentskills.io/specification)）。
 - 增加 `license: MIT` 与 `compatibility`（无浏览器/Analytics/git 时仍可做文案与策略）。
-- **zh / en / zh-en** 三种模式；长度共用 X 风格加权计数（不是「仅中文加权」）。
+- **zh / en / zh-en** 三种模式起步；长度共用 X 风格加权计数。
 - 新增可选 `scripts/xcheck.py`、`assets/templates/`、场景 F/G、回复与 Mentions 工作流。
 - 重写诊断示例；research 文件加 DEPRECATED 横幅；版本提示改指本 README / [CHANGELOG.md](CHANGELOG.md)（不再指向空的 Releases）。
 
@@ -51,23 +57,28 @@
 
 ---
 
-## 语言模式（zh / en / zh-en）
+## 语言模式（zh-hans / zh-hant / en / zh-en）
 
-一个 skill，三种可选模式（不是三份分叉仓库）：
+一个 skill，多种可选模式（不是分叉仓库）：
 
 | Mode | 适用 | 差异 | 共用 |
 |------|------|------|------|
-| `zh` | 中文为主 | 中文风格/诱饵检查与示例 | X 加权字数、Tibo 数据优先、不自动发帖 |
-| `en` | English-first | English AI-tells / bait checks | 同上 |
-| `zh-en` | 中英双语或混排 | 两套词表同时启用 | 同上 |
+| `zh` / `zh-hans` | 简体为主（`zh`≡`zh-hans`） | 简体风格/诱饵检查 | **同一套** X 加权字数、Tibo、不自动发帖 |
+| `zh-hant` | 繁体（台湾/香港用语向） | 繁体词表，非简体机械转换 | 同上 |
+| `en` | English-first | English AI-tells / bait | 同上 |
+| `zh-en` | 中英双语或混排 | 英文 + 简体 + 繁体词表 | 同上 |
 
-在 `strategy.md` 里设置 `language_mode`，或在单次任务里指定。默认可以是中文起点，但英文与双语是一等公民。
+**关于「简体权重很低」：** 审计确认简繁汉字在计数器里都是权重 2（例如「你好」=4，「繁體你好」=8，与同字数简体一致）。标准帖上限 280 加权单位，因此纯中文大约 ~140 字，拉丁字母约 280 字——这是 X/twitter-text 公开模型，不是 bug。不会为了「显得更能写」而把中文改成权重 1。
+
+在 `strategy.md` 里设置 `language_mode`，或在单次任务里指定。默认可以是简体起点，但繁体、英文与双语是一等公民。
 
 ---
 
 ## 使用示例
 
-「我想写800字中文项目复盘，正文放开源地址。」（`zh`）
+「我想写800字中文项目复盘，正文放开源地址。」（`zh-hans`）
+
+「我想用繁體寫一則產品復盤 Thread。」（`zh-hant`）
 
 → 先核实真实结果与经历，按内容需要讲完整，把链接放在方便使用的位置，不强压成短帖。
 
@@ -124,7 +135,7 @@ git clone https://github.com/alchaincyf/x-mentor-skill <对应路径>
 
 ### 使用
 
-装好后，告诉你的 agent：「帮我写条推文」「X策略」「推特怎么涨粉」「write an X thread in English」「分析我的X账号」即可激活。需要时声明 `language_mode=en` 或 `zh-en`。
+装好后，告诉你的 agent：「帮我写条推文」「X策略」「推特怎么涨粉」「write an X thread in English」「分析我的X账号」即可激活。需要时声明 `language_mode=zh-hant`、`en` 或 `zh-en`。
 
 ---
 
@@ -133,14 +144,16 @@ git clone https://github.com/alchaincyf/x-mentor-skill <对应路径>
 标准库 Python 3，无第三方依赖：
 
 ```bash
-python scripts/xcheck.py draft.txt --lang zh
+python scripts/xcheck.py draft.txt --lang zh          # alias of zh-hans
+python scripts/xcheck.py draft.txt --lang zh-hans
+python scripts/xcheck.py draft.txt --lang zh-hant
 python scripts/xcheck.py draft.txt --lang en
 python scripts/xcheck.py draft.txt --lang zh-en
 echo "Ship the demo, then write the post." | python scripts/xcheck.py --lang en
 ```
 
-- **共用**：X 风格加权长度（拉丁等≈1，多数 CJK/emoji≈2，URL=23，标准帖上限 280）。
-- **按模式**：AI 腔 / 互动诱饵等风格提醒（zh、en、zh-en 词表不同）。
+- **共用**：X 风格加权长度（拉丁等≈1，**简繁 CJK 多数≈2**，emoji≈2，URL=23，标准帖上限 280；纯中文约 ~140 字）。
+- **按模式**：AI 腔 / 互动诱饵等风格提醒（zh-hans、zh-hant、en、zh-en 词表不同）。
 - 通过 ≠ 算法保证；草稿 ≠ 授权发布。
 
 ---

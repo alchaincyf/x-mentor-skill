@@ -6,7 +6,7 @@
 ## Identity
 - handle:
 - display_name:
-- language_mode: zh | en | zh-en   # first-class; default may be zh for this skill's origin, but en / zh-en are fully supported
+- language_mode: zh | zh-hans | zh-hant | en | zh-en   # zh aliases zh-hans; zh-hant is Traditional; all first-class
 - primary_audience:
 - niche_or_category_of_one:
 - off_limits:   # topics, claims, or formats you refuse
@@ -25,7 +25,8 @@
 
 ## Language strategy
 - default_post_language:
-- when_to_use_zh:
+- when_to_use_zh_hans:
+- when_to_use_zh_hant:
 - when_to_use_en:
 - when_to_use_zh-en:   # e.g. Chinese body + English proper nouns / bilingual hook
 - translation_policy: never invent bilingual versions of private stories

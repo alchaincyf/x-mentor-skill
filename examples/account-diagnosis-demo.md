@@ -9,7 +9,7 @@
 
 ## Mode
 
-- language_mode: zh (example; same method for en / zh-en)
+- language_mode: zh-hans (example; same method for zh-hant / en / zh-en)
 - data source: user-provided aggregates + a content sample with post IDs
 - immature posts (<24h) excluded from ranking comparisons
 
@@ -61,7 +61,7 @@ Given the user's stated time budget (example: 5 hours/week):
 - 3–5 drafts/week **maximum attempted**, only when real material exists; skip days rather than pad.
 - One variable per week across the experiments above.
 - Record 24h/72h outcomes in strategy.md; invalidate old rules explicitly when disproved.
-- Optional: run python scripts/xcheck.py draft.txt --lang zh before human send.
+- Optional: run python scripts/xcheck.py draft.txt --lang zh-hans (or zh-hant / en / zh-en) before human send.
 
 ## What this demo refuses to say
 
