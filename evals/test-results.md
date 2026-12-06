@@ -30,7 +30,7 @@ These cases live in [`test-prompts.json`](test-prompts.json). They are **behavio
 ## Machine-checkable tests (not model evals)
 
 ```bash
-python scripts/validate_skill.py
+python scripts/validate_skill.py --all
 python scripts/test_xcheck.py
 ```
 

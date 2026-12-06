@@ -7,6 +7,6 @@
 | [`xcheck/cases.json`](xcheck/cases.json) | Weighted-length and lint fixtures for xcheck |
 
 ```bash
-python scripts/validate_skill.py
+python scripts/validate_skill.py --all
 python scripts/test_xcheck.py
 ```

@@ -1,6 +1,6 @@
 {
   "skill": "x-mentor-skill",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "kind": "behavioral_fixtures",
   "note": "Fixed prompts and expected agent behavior for this skill. They are fixtures for review and regression, not a claim that a live model was scored unless a run is recorded in test-results.md.",
   "cases": [

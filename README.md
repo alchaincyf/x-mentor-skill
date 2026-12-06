@@ -1,10 +1,11 @@
 # X导师.skill
 
-<!-- assets/hero.gif is illustrative README media (~5MB). Not required for the skill to run. -->
+<!-- Hero image served from jsDelivr CDN (upstream master). Not bundled in the skill package. -->
+<!-- https://cdn.jsdelivr.net/gh/alchaincyf/x-mentor-skill@master/assets/hero.gif -->
 
-![hero](assets/hero.gif)
+![hero](https://cdn.jsdelivr.net/gh/alchaincyf/x-mentor-skill@master/assets/hero.gif)
 
-*动画由 huashu-design skill 制作（展示用；安装 skill 不依赖此 gif）*
+*动画由 huashu-design skill 制作（展示用；经 CDN 加载，skill 包内不再附带 hero.gif）*
 
 > 用自己账号的数据校正写法，让真实经历与可复用价值成为内容的核心。  
 > 语言模式一等公民：**zh-hans（简体，`zh` 别名）/ zh-hant（繁体）/ en / zh-en**（共享同一套 X 加权字数；简繁 CJK 同为权重约 2）。
@@ -28,6 +29,12 @@
 ---
 
 ## 本次更新
+
+### 2026-12-06（1.2.0）
+
+- 拆成薄路由 `x-mentor-skill` + 子 skill `x-mentor-write` / `x-mentor-diagnose`（共享 `references/`）。
+- `assets/hero.gif` 改为 jsDelivr CDN，缩小 skill 包体积。
+- 本地目录应命名为 `x-mentor-skill` 以符合 Agent Skills `name` 规范。
 
 ### 2026-12-06（1.1.2）
 
@@ -166,7 +173,7 @@ echo "Ship the demo, then write the post." | python scripts/xcheck.py --lang en
 ## 校验与测试
 
 ```bash
-python scripts/validate_skill.py     # SKILL.md frontmatter（Agent Skills 规范）
+python scripts/validate_skill.py --all   # 根路由 + skills/* frontmatter
 python scripts/test_xcheck.py        # 加权与 lint 用例（含简繁等权）
 ```
 
@@ -257,24 +264,21 @@ npx skills add alchaincyf/nuwa-skill
 x-mentor-skill/
 ├── README.md
 ├── CHANGELOG.md
-├── SKILL.md
+├── SKILL.md                      # 薄路由（name: x-mentor-skill）
 ├── LICENSE
+├── skills/
+│   ├── x-mentor-write/SKILL.md   # 写作子 skill
+│   └── x-mentor-diagnose/SKILL.md
 ├── scripts/
-│   ├── xcheck.py                 # 可选：多语言本地草稿检查
-│   ├── validate_skill.py         # SKILL.md frontmatter 校验
-│   └── test_xcheck.py            # 跑 evals/xcheck 用例
+│   ├── xcheck.py
+│   ├── validate_skill.py         # 支持 --all 校验根 + skills/*
+│   └── test_xcheck.py
 ├── evals/
-│   ├── test-prompts.json         # 固定行为提示与期望
-│   ├── test-results.md           # 如何对照；默认无实跑成绩
-│   └── xcheck/cases.json         # 加权与 lint 夹具
 ├── assets/
-│   ├── hero.gif                  # README 展示用，非运行依赖
-│   └── templates/                # strategy / profile / voice 脱敏模板
-├── references/                   # 操作层 + research/（历史，已标 DEPRECATED）
+│   └── templates/                # hero.gif 已改为 CDN，不在包内
+├── references/                   # 子 skill 共享
 ├── examples/
-│   ├── account-diagnosis-demo.md # 现行口径诊断示例
-│   └── templates/                # 模板索引
-└── user-data/                    # 本地生成，gitignored
+└── user-data/                    # gitignored
 ```
 
 ---

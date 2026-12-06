@@ -188,34 +188,89 @@ def validate(skill_dir: Path) -> Dict[str, Any]:
     }
 
 
+def discover_skills(root: Path) -> List[Path]:
+    """Find skill dirs: root (if SKILL.md) and skills/*/SKILL.md."""
+    found: List[Path] = []
+    if (root / "SKILL.md").is_file():
+        found.append(root)
+    skills_root = root / "skills"
+    if skills_root.is_dir():
+        for child in sorted(skills_root.iterdir()):
+            if child.is_dir() and (child / "SKILL.md").is_file():
+                found.append(child)
+    return found
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Validate SKILL.md frontmatter (Agent Skills spec).")
     parser.add_argument(
         "--skill-dir",
         default=".",
-        help="directory that contains SKILL.md (default: current directory)",
+        help="repo root or a single skill directory (default: current directory)",
     )
     parser.add_argument("--json", action="store_true", help="print JSON")
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="validate root skill plus skills/*/SKILL.md under --skill-dir",
+    )
     args = parser.parse_args(argv)
 
-    result = validate(Path(args.skill_dir))
+    root = Path(args.skill_dir)
+    targets = discover_skills(root) if args.all or (root / "skills").is_dir() else [root]
+    # If user pointed at a single skill folder, just validate that one
+    if (root / "SKILL.md").is_file() and root.name != CANONICAL_DIR_NAME and not (root / "skills").is_dir():
+        # could be subskill path
+        if not args.all:
+            targets = [root]
+    if args.all or (root / "skills").is_dir():
+        targets = discover_skills(root if (root / "SKILL.md").is_file() or (root / "skills").is_dir() else root)
+
+    # De-dupe while preserving order
+    seen = set()
+    uniq: List[Path] = []
+    for t in targets:
+        rp = t.resolve()
+        if rp not in seen:
+            seen.add(rp)
+            uniq.append(t)
+    targets = uniq
+    if not targets:
+        targets = [root]
+
+    results = [validate(t) for t in targets]
+    ok = all(r["ok"] for r in results)
     if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(json.dumps({"ok": ok, "results": results}, ensure_ascii=False, indent=2))
     else:
-        fields = result["fields"]
-        if fields:
-            print(
-                "name={name}  parent={parent_directory}  "
-                "desc_len={description_length}  lines={line_count}".format(**{**{"name": None, "parent_directory": None, "description_length": None, "line_count": None}, **fields})
-            )
-            if fields.get("license"):
-                print(f"license={fields['license']}")
-        for w in result["warnings"]:
-            print(f"WARN  {w}")
-        for e in result["errors"]:
-            print(f"ERROR {e}")
-        print("status=PASS" if result["ok"] else "status=FAIL")
-    return 0 if result["ok"] else 1
+        for t, result in zip(targets, results):
+            fields = result["fields"]
+            label = str(t)
+            print(f"--- {label} ---")
+            if fields:
+                print(
+                    "name={name}  parent={parent_directory}  "
+                    "desc_len={description_length}  lines={line_count}".format(
+                        **{
+                            **{
+                                "name": None,
+                                "parent_directory": None,
+                                "description_length": None,
+                                "line_count": None,
+                            },
+                            **fields,
+                        }
+                    )
+                )
+                if fields.get("license"):
+                    print(f"license={fields['license']}")
+            for w in result["warnings"]:
+                print(f"WARN  {w}")
+            for e in result["errors"]:
+                print(f"ERROR {e}")
+            print("status=PASS" if result["ok"] else "status=FAIL")
+        print(f"overall={'PASS' if ok else 'FAIL'} ({sum(1 for r in results if r['ok'])}/{len(results)})")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

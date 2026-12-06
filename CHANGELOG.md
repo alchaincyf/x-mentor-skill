@@ -2,6 +2,13 @@
 
 All notable local/document changes to this skill are listed here. Prefer this file and the README「本次更新」section over an empty GitHub Releases page.
 
+## 1.2.0 — 2026-12-06
+
+- Split into thin router `x-mentor-skill` plus `skills/x-mentor-write` and `skills/x-mentor-diagnose` (shared `references/`).
+- Remove bundled `assets/hero.gif`; README loads `https://cdn.jsdelivr.net/gh/alchaincyf/x-mentor-skill@master/assets/hero.gif`.
+- `validate_skill.py` validates the whole bundle (`--all` / auto-detect `skills/`).
+- Directory rename to `x-mentor-skill` expected for Agent Skills name match.
+
 ## 1.1.2 — 2026-12-06
 
 - Add 12 behavioral test prompts in `evals/test-prompts.json` (writing in zh-hans / zh-hant / en / zh-en, current-rules diagnosis, old-rule resistance, refuse fabricated experience / auto-post, Huashu not default, scenes F/G).
