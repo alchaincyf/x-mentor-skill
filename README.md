@@ -1,14 +1,13 @@
-<div align="center">
-
 # X导师.skill
 
-<p align="center">
-  <img src="assets/hero.gif" alt="x-mentor-skill Hero Animation" />
-  <br/>
-  <sub>动画由 <a href="https://github.com/alchaincyf/huashu-design">huashu-design</a> skill 制作</sub>
-</p>
+<!-- assets/hero.gif is illustrative README media (~5MB). Not required for the skill to run. -->
 
-> 用自己账号的数据校正写法，让真实经历与可复用价值成为内容的核心。
+![hero](assets/hero.gif)
+
+*动画由 huashu-design skill 制作（展示用；安装 skill 不依赖此 gif）*
+
+> 用自己账号的数据校正写法，让真实经历与可复用价值成为内容的核心。  
+> 三种语言模式一等公民：**zh / en / zh-en**（共享同一套 X 加权字数规则）。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
@@ -16,25 +15,29 @@
 [![Multi-Runtime](https://img.shields.io/badge/Runtime-Claude%20Code%20·%20Codex%20·%20Cursor%20·%20OpenClaw%20·%20Hermes-blueviolet)](#安装)
 [![Nuwa](https://img.shields.io/badge/Made%20with-女娲.skill-orange)](https://github.com/alchaincyf/nuwa-skill)
 
-<br>
-
 **女娲的第一个「非人类」作品。不是蒸馏一个人，是蒸馏一个领域。**
 
-<br>
+基于 Nicolas Cole、Dickie Bush、Sahil Bloom、Justin Welsh、Dan Koe、Alex Hormozi  
+六位创作者的方法论 + Tibo的实战复盘 + X平台一手资料，  
+提炼核心心智模型、决策启发式、完整的选题-写作-增长操作手册。
 
-基于 Nicolas Cole、Dickie Bush、Sahil Bloom、Justin Welsh、Dan Koe、Alex Hormozi<br>
-六位创作者的方法论 + Tibo的实战复盘 + X平台一手资料，<br>
-提炼 6 个核心心智模型、10 条决策启发式、完整的选题-写作-增长操作手册。
-
-[使用示例](#使用示例) · [安装](#安装) · [本次更新](#2026-10-11更新) · [蒸馏了什么](#蒸馏了什么) · [调研来源](#调研来源)
-
-</div>
+[使用示例](#使用示例) · [语言模式](#语言模式-zh--en--zh-en) · [安装](#安装) · [xcheck](#可选本地检查-xcheck) · [本次更新](#本次更新) · [蒸馏了什么](#蒸馏了什么) · [调研来源](#调研来源)
 
 > 🌐 **官方图文指南 & 安装速查**：[中文指南 →](https://www.huasheng.ai/skills/x-mentor-skill/?utm_source=github&utm_medium=readme&utm_campaign=x-mentor-skill) ｜ [English Guide →](https://www.huasheng.ai/en/skills/x-mentor-skill/?utm_source=github&utm_medium=readme&utm_campaign=x-mentor-skill)
 
 ---
 
-## 2026-10-11更新
+## 本次更新
+
+### 2026-12-06（1.1.0）
+
+- Frontmatter `name` 与目录统一为 **`x-mentor-skill`**（符合 [Agent Skills](https://agentskills.io/specification)）。
+- 增加 `license: MIT` 与 `compatibility`（无浏览器/Analytics/git 时仍可做文案与策略）。
+- **zh / en / zh-en** 三种模式；长度共用 X 风格加权计数（不是「仅中文加权」）。
+- 新增可选 `scripts/xcheck.py`、`assets/templates/`、场景 F/G、回复与 Mentions 工作流。
+- 重写诊断示例；research 文件加 DEPRECATED 横幅；版本提示改指本 README / [CHANGELOG.md](CHANGELOG.md)（不再指向空的 Releases）。
+
+### 2026-10-11
 
 将[Tibo的这次内容复盘](https://x.com/tibo_maker/status/2109214987038216210)纳入核心指南：以自己的数据修正写作习惯，重视完整表达、真实代价、可复用指南、个人经历与持续投入。作者个案和平台事实分别标记，不直接照搬英文市场结果。
 
@@ -46,11 +49,31 @@
 
 本次进行了独立规则试跑与统计复核，修复了参考文件中的冲突。它们验证规则一致性与计算口径，不代表已经通过运营实验验证涨粉效果。账号后台原始数据、私有策略文件及本地报告不包含在仓库中；保留公开化的迁移示例与表达范例。
 
+---
+
+## 语言模式（zh / en / zh-en）
+
+一个 skill，三种可选模式（不是三份分叉仓库）：
+
+| Mode | 适用 | 差异 | 共用 |
+|------|------|------|------|
+| `zh` | 中文为主 | 中文风格/诱饵检查与示例 | X 加权字数、Tibo 数据优先、不自动发帖 |
+| `en` | English-first | English AI-tells / bait checks | 同上 |
+| `zh-en` | 中英双语或混排 | 两套词表同时启用 | 同上 |
+
+在 `strategy.md` 里设置 `language_mode`，或在单次任务里指定。默认可以是中文起点，但英文与双语是一等公民。
+
+---
+
 ## 使用示例
 
-「我想写800字中文项目复盘，正文放开源地址。」
+「我想写800字中文项目复盘，正文放开源地址。」（`zh`）
 
 → 先核实真实结果与经历，按内容需要讲完整，把链接放在方便使用的位置，不强压成短帖。
+
+「Write a launch post in English from these metrics; do not invent numbers.」（`en`）
+
+→ Keep claims tied to provided evidence; offer three distinct openers; stop at draft.
 
 「发了30分钟不火，要删了重发吗？」
 
@@ -64,7 +87,7 @@
 
 ## 安装
 
-本 skill 基于开放的 [Agent Skills](https://agentskills.io) 协议，可在任何 skills-compatible 的 AI agent runtime 中运行（Claude Code、Codex、Cursor、OpenClaw、Hermes Agent、CodeBuddy、Workbuddy、Gemini CLI、OpenCode 等 50+ runtime）。
+本 skill 基于开放的 [Agent Skills](https://agentskills.io) 协议，可在任何 skills-compatible 的 AI agent runtime 中运行（Claude Code、Codex、Cursor、OpenClaw、Hermes Agent、CodeBuddy、Workbuddy、Gemini CLI、OpenCode 等）。
 
 ### 方式一：一行命令（推荐，跨 runtime 自动检测）
 
@@ -72,7 +95,9 @@
 npx skills add alchaincyf/x-mentor-skill
 ```
 
-通用 CLI 安装器（[vercel-labs/skills](https://github.com/vercel-labs/skills)，支持 55+ runtime）会自动识别当前 runtime 并把 skill 放到正确目录。需要指定 runtime 时加 `-a claude-code` / `-a codex` / `-a cursor` / `-a openclaw` 等参数。
+通用 CLI 安装器（[vercel-labs/skills](https://github.com/vercel-labs/skills)）会自动识别当前 runtime 并把 skill 放到正确目录。需要指定 runtime 时加 `-a claude-code` / `-a codex` / `-a cursor` / `-a openclaw` 等参数。
+
+> 注：`npx skills add` 安装结果常常**不是**完整 git 克隆，此时 skill 内的「版本检查」会跳过；请看本 README「本次更新」或 [CHANGELOG.md](CHANGELOG.md)。
 
 ### 方式二：手动安装
 
@@ -99,7 +124,24 @@ git clone https://github.com/alchaincyf/x-mentor-skill <对应路径>
 
 ### 使用
 
-装好后，告诉你的 agent：「帮我写条推文」「X策略」「推特怎么涨粉」「帮我审阅这条tweet」「分析我的X账号」即可激活。
+装好后，告诉你的 agent：「帮我写条推文」「X策略」「推特怎么涨粉」「write an X thread in English」「分析我的X账号」即可激活。需要时声明 `language_mode=en` 或 `zh-en`。
+
+---
+
+## 可选本地检查：xcheck
+
+标准库 Python 3，无第三方依赖：
+
+```bash
+python scripts/xcheck.py draft.txt --lang zh
+python scripts/xcheck.py draft.txt --lang en
+python scripts/xcheck.py draft.txt --lang zh-en
+echo "Ship the demo, then write the post." | python scripts/xcheck.py --lang en
+```
+
+- **共用**：X 风格加权长度（拉丁等≈1，多数 CJK/emoji≈2，URL=23，标准帖上限 280）。
+- **按模式**：AI 腔 / 互动诱饵等风格提醒（zh、en、zh-en 词表不同）。
+- 通过 ≠ 算法保证；草稿 ≠ 授权发布。
 
 ---
 
@@ -129,43 +171,39 @@ git clone https://github.com/alchaincyf/x-mentor-skill <对应路径>
 
 具体规则见[SKILL.md](SKILL.md)、[Tibo核心参考](references/tibo_core_principles.md)和[平台机制](references/algorithm-niche.md)。
 
-X官方说明排序权重作用于预测概率，并非原始互动次数，因此不能将回复兑换成点赞。早期调研文件保留供追溯，不作当前算法事实；未核实的时段、频率与语言比例均需本账号验证。
+X官方说明排序权重作用于预测概率，并非原始互动次数，因此不能将回复兑换成点赞。早期调研文件保留供追溯并标 DEPRECATED，不作当前算法事实；未核实的时段、频率与语言比例均需本账号验证。
 
 ---
 
 ## 调研来源
 
-### 操作层references
+### 操作层 references（按职责）
 
-| 文件 | 内容 | 行数 |
-|------|------|------|
-| `references/tibo_core_principles.md` | Tibo核心准则与迁移边界 | 36 |
-| `references/huashu_x_expression_examples.md` | 花叔中文表达校准（可选） | 57 |
-| `references/writing-workshop.md` | 短推文/Hook/Thread写法/选题系统 | 111 |
-| `references/algorithm-niche.md` | X算法速查 + AI赛道专精 | 46 |
-| `references/growth-monetization.md` | 增长引擎 + 变现 + 流派对比 | 92 |
-| `references/quality-analytics.md` | 质量清单 + 反模式 + 复盘 + 报告模板 | 46 |
-| `references/mental-models-heuristics.md` | 6个心智模型 + 10条启发式 | 221 |
+| 文件 | 职责 |
+|------|------|
+| `references/tibo_core_principles.md` | Tibo 核心准则与迁移边界 |
+| `references/huashu_x_expression_examples.md` | 可选的花叔中文表达校准 |
+| `references/writing-workshop.md` | 短帖 / Hook / Thread / 选题（可选手法） |
+| `references/algorithm-niche.md` | 平台机制速查 + AI 赛道 |
+| `references/growth-monetization.md` | 增长与变现启发 |
+| `references/quality-analytics.md` | 质量清单、统计口径、报告 |
+| `references/mental-models-heuristics.md` | 心智模型与启发式 |
+| `references/about-author.md` | 作者与相关作品（按需） |
 
-### 调研层research（2026年4月历史资料，当前规则以SKILL.md为准）
+### 调研层 research（历史资料，已标 DEPRECATED）
 
-| 文件 | 内容 | 行数 |
-|------|------|------|
-| `01-writing-methods.md` | Nicolas Cole / Dickie Bush / Ship 30 for 30 写作方法论 | 503 |
-| `02-growth-engines.md` | Sahil Bloom / Justin Welsh 增长引擎与系统化运营 | 386 |
-| `03-content-brand.md` | Dan Koe / Alex Hormozi 内容品牌与价值前置 | 398 |
-| `04-platform-mechanics.md` | X算法机制、开源代码分析、TweepCred | 415 |
-| `05-ai-tech-niche.md` | AI/科技赛道策略、Build in Public、中国开发者出海 | 404 |
-| `06-cases-antipatterns.md` | 成功案例拆解与常见失败模式 | 369 |
+| 文件 | 职责 |
+|------|------|
+| `01-writing-methods.md` … `06-cases-antipatterns.md` | 2026-04 调研底稿，仅追溯来源；禁止当现行平台事实 |
 
 ### 核心人物
 
-- **Nicolas Cole** — Ship 30 for 30联创，累计1亿+在线阅读量，Lean Writing/4A Framework/Category Design
-- **Dickie Bush** — 30个月0→326K粉丝，Atomic Essay/75-25法则
-- **Sahil Bloom** — 不到2年0→190万粉丝，内容飞轮/费曼式写作
-- **Justin Welsh** — solopreneur标杆，$12M年收入90%利润率，Content OS/7步增长法
-- **Dan Koe** — One-Person Business/Niche of One/2 Hour Writer
-- **Alex Hormozi** — 零广告费6个月100万粉丝，Hook-Retain-Reward/Value Equation
+- **Nicolas Cole** — Ship 30 for 30联创，Lean Writing / 4A / Category Design
+- **Dickie Bush** — Atomic Essay / 75-25
+- **Sahil Bloom** — 内容飞轮 / 费曼式写作
+- **Justin Welsh** — Content OS / 系统化运营
+- **Dan Koe** — Niche of One / 2 Hour Writer
+- **Alex Hormozi** — Hook-Retain-Reward / Value Equation
 
 信息源已排除知乎/微信公众号/百度百科。
 
@@ -175,21 +213,11 @@ X官方说明排序权重作用于预测概率，并非原始互动次数，因�
 
 由 [女娲.skill](https://github.com/alchaincyf/nuwa-skill) 生成——但这次不是蒸馏一个人，是蒸馏一个领域。
 
-女娲在处理「主题Skill」时的变体流程：
-1. **确认蒸馏对象**：不是一个人名，而是一个主题（X运营）+ 3-5个核心人物
-2. **6路并行调研**：每路Agent负责不同维度（写作方法论/增长引擎/内容品牌/平台算法/AI赛道/案例反模式）
-3. **交叉验证提炼**：从6个人的方法论中找共识框架和分歧点
-4. **构建操作手册**：不模拟任何人的语气，而是给出可直接执行的步骤
-5. **双Agent验证**：独立Agent做质量测试（已知测试+边缘测试+风格测试）
-6. **auto-optimizer迭代**：用8维度rubric评分，hill-climbing优化到88分
-
 想蒸馏其他主题？安装女娲：
 
 ```bash
 npx skills add alchaincyf/nuwa-skill
 ```
-
-说「造一个关于XXX的skill」就行。人物和主题都支持。
 
 ---
 
@@ -198,26 +226,24 @@ npx skills add alchaincyf/nuwa-skill
 ```
 x-mentor-skill/
 ├── README.md
-├── SKILL.md                              # 核心准则、场景流程与经验回流
-├── references/
-│   ├── tibo_core_principles.md           # 核心准则与迁移边界
-│   ├── huashu_x_expression_examples.md   # 可选的花叔表达范例
-│   ├── writing-workshop.md               # 写作工坊（按需加载）
-│   ├── algorithm-niche.md                # 算法+AI赛道（按需加载）
-│   ├── growth-monetization.md            # 增长+变现（按需加载）
-│   ├── quality-analytics.md              # 质量+复盘+报告模板（按需加载）
-│   ├── mental-models-heuristics.md       # 心智模型+启发式（按需加载）
-│   └── research/                         # 6个调研文件（2475行，追溯来源时读取）
-├── user-data/                            # 用户诊断数据（自动生成）
-└── examples/
-    └── account-diagnosis-demo.md         # 真实X账号诊断案例
+├── CHANGELOG.md
+├── SKILL.md
+├── LICENSE
+├── scripts/
+│   └── xcheck.py                 # 可选：zh/en/zh-en 本地草稿检查
+├── assets/
+│   ├── hero.gif                  # README 展示用，非运行依赖
+│   └── templates/                # strategy / profile / voice 脱敏模板
+├── references/                   # 操作层 + research/（历史）
+├── examples/
+│   ├── account-diagnosis-demo.md # 现行口径诊断示例
+│   └── templates/                # 模板索引
+└── user-data/                    # 本地生成，gitignored
 ```
 
 ---
 
 ## 更多.skill
-
-女娲已蒸馏的作品，每个都可独立安装：
 
 ### 人物Skill
 
@@ -236,8 +262,6 @@ x-mentor-skill/
 | 主题 | 领域 | 安装 |
 |------|------|------|
 | **X导师.skill** | X/Twitter运营全栈 | `npx skills add alchaincyf/x-mentor-skill` |
-
-想蒸馏更多？用 [女娲.skill](https://github.com/alchaincyf/nuwa-skill)，输入任何名字或主题即可。
 
 ---
 
@@ -258,18 +282,10 @@ MIT — 随便用，随便改，随便蒸馏。
 | 📺 B站 | [花叔](https://space.bilibili.com/14097567) |
 | ▶️ YouTube | [@Alchain](https://www.youtube.com/@Alchain) |
 | 📕 小红书 | [花叔](https://www.xiaohongshu.com/user/profile/5abc6f17e8ac2b109179dfdf) |
-| 💬 公众号 | 微信搜「花叔」或扫码关注 ↓ |
-
-<img src="wechat-qrcode.jpg" alt="公众号二维码" width="360">
-
-<div align="center">
+| 💬 公众号 | 微信搜「花叔」 |
 
 *Your next $10K/hr mentor doesn't need to be human.*
-
-<br>
 
 MIT License © [花叔 Huashu](https://github.com/alchaincyf)
 
 Made with [女娲.skill](https://github.com/alchaincyf/nuwa-skill)
-
-</div>

@@ -1,5 +1,11 @@
 # AI/科技赛道 X/Twitter 内容策略调研
 
+> **DEPRECATED / HISTORICAL — do not cite as current platform facts.**
+> Survey compiled around 2026-04 for source tracing only. Numbers such as reply-to-like multipliers, fixed character optima, mandatory link-in-reply, language-ratio quotas, and "best posting hour" claims are **not** current operating rules.
+> Current rules live in SKILL.md, 
+eferences/tibo_core_principles.md, and the Oct-2026-updated operation references. If this file conflicts with those, **ignore this file**.
+
+
 > 调研时间：2026-04-06
 > 调研范围：AI/tech KOL内容策略、build in public、算法机制、开源推广、中国开发者出海
 > 信息源黑名单：知乎、微信公众号、百度百科
